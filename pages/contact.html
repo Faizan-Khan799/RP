@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Contact Us – Research Nexus</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<div id="site-navbar"></div>
+
+<div class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb breadcrumb-custom mb-3">
+      <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+      <li class="breadcrumb-item active">Contact Us</li>
+    </ol></nav>
+    <h1>Get In Touch</h1>
+    <p>Koi bhi sawaal ya inquiry ke liye hamare saath contact karein</p>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- Contact Info -->
+    <div class="col-lg-4">
+      <div class="contact-info-card">
+        <h5>📬 Contact Information</h5>
+        <div class="contact-item">
+          <div class="contact-icon">🏢</div>
+          <div class="contact-detail">
+            <strong>Office Address</strong>
+            Research Nexus International Journal<br>
+            Block C, Academic Complex<br>
+            COMSATS University, Park Road<br>
+            Islamabad 44000, Pakistan
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail">
+            <strong>Phone</strong>
+            +92-51-111-000-111<br>
+            +92-51-9247000
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div class="contact-detail">
+            <strong>Email</strong>
+            M.Awais@gmail.com<br>
+            Dr.Khan@gmail.com<br>
+            info@gmail.com
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-detail">
+            <strong>Office Hours</strong>
+            Monday–Friday: 9:00 AM – 5:00 PM<br>
+            Saturday: 10:00 AM – 2:00 PM
+          </div>
+        </div>
+      </div>
+
+      <!-- Departments -->
+      <div class="sidebar-widget mt-3">
+        <div class="sidebar-title">Department Contacts</div>
+        <div class="d-flex flex-column gap-2">
+          <div style="padding:10px;background:#f4f6f9;border-radius:6px;">
+            <div style="font-family:'Segoe UI',sans-serif;font-weight:700;font-size:0.82rem;color:#1a3a5c;">📝 Manuscript Submissions</div>
+            <div style="font-size:0.78rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">submissions@researchnexus.pk</div>
+          </div>
+          <div style="padding:10px;background:#f4f6f9;border-radius:6px;">
+            <div style="font-family:'Segoe UI',sans-serif;font-weight:700;font-size:0.82rem;color:#1a3a5c;">🔍 Peer Review</div>
+            <div style="font-size:0.78rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">review@researchnexus.pk</div>
+          </div>
+          <div style="padding:10px;background:#f4f6f9;border-radius:6px;">
+            <div style="font-family:'Segoe UI',sans-serif;font-weight:700;font-size:0.82rem;color:#1a3a5c;">📊 Indexing & Permissions</div>
+            <div style="font-size:0.78rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">permissions@researchnexus.pk</div>
+          </div>
+          <div style="padding:10px;background:#f4f6f9;border-radius:6px;">
+            <div style="font-family:'Segoe UI',sans-serif;font-weight:700;font-size:0.82rem;color:#1a3a5c;">💳 Publication Fees</div>
+            <div style="font-size:0.78rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">accounts@researchnexus.pk</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="col-lg-8">
+      <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:32px;">
+        <h4 style="color:#1a3a5c;margin-bottom:6px;">Send Us a Message</h4>
+        <p style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;color:#6c7a8a;margin-bottom:24px;">Hum 1-2 business days mein jawab dete hain.</p>
+
+        <div id="contactAlert" style="display:none;" class="alert alert-success">✅ Aapka message bhej diya gaya! Hum jald jawab denge.</div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-control" id="cName" placeholder="Aapka poora naam">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-control" id="cEmail" placeholder="your@email.com">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-control" placeholder="+92-XXX-XXXXXXX">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Subject *</label>
+            <select class="form-control">
+              <option value="">-- Subject Chunein --</option>
+              <option>Manuscript Submission Inquiry</option>
+              <option>Peer Review Process</option>
+              <option>Publication Fees</option>
+              <option>Conference Registration</option>
+              <option>Editorial Board Application</option>
+              <option>Reprints & Permissions</option>
+              <option>Technical Support</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Institution / Organization</label>
+            <input type="text" class="form-control" placeholder="University/Organization ka naam">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Country</label>
+            <select class="form-control">
+              <option>Pakistan</option>
+              <option>India</option>
+              <option>Bangladesh</option>
+              <option>USA</option>
+              <option>UK</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Message *</label>
+            <textarea class="form-control" rows="5" placeholder="Apna sawaal ya message yahan likhein..."></textarea>
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="newsletterCheck">
+              <label class="form-check-label" for="newsletterCheck" style="font-family:'Segoe UI',sans-serif;font-size:0.82rem;">
+                Newsletter aur latest publications ke liye subscribe karein
+              </label>
+            </div>
+          </div>
+          <div class="col-12">
+            <button class="btn-accent-custom" onclick="submitContact()">Send Message 📤</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="mt-4">
+        <h5 style="color:#1a3a5c;margin-bottom:16px;">Frequently Asked Questions</h5>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item border mb-2" style="border-radius:6px!important;overflow:hidden;">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" style="font-family:'Segoe UI',sans-serif;font-size:0.88rem;font-weight:600;" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Peer review process kitne time mein complete hoti hai?</button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body" style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;">Hamara average peer review time 21 business days hai. Initial desk review 3-5 days mein complete hoti hai, phir 2 independent reviewers ko assign kiya jaata hai.</div>
+            </div>
+          </div>
+          <div class="accordion-item border mb-2" style="border-radius:6px!important;overflow:hidden;">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" style="font-family:'Segoe UI',sans-serif;font-size:0.88rem;font-weight:600;" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Publication fees kya hain?</button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body" style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;">Article Processing Charge (APC): USD 300 (international) ya PKR 50,000 (domestic). Developing country authors ke liye 50% waiver available hai.</div>
+            </div>
+          </div>
+          <div class="accordion-item border" style="border-radius:6px!important;overflow:hidden;">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" style="font-family:'Segoe UI',sans-serif;font-size:0.88rem;font-weight:600;" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Kaunse formats mein manuscript submit kar sakte hain?</button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body" style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;">MS Word (.docx) aur PDF dono accepted hain. Hamara system automatically APA, IEEE, ya Chicago format identify karke proper formatting apply karta hai.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/shared.js"></script>
+<script>
+function submitContact() {
+  const name = document.getElementById('cName').value;
+  const email = document.getElementById('cEmail').value;
+  if (!name || !email) { alert('Naam aur email zaroori hai.'); return; }
+  document.getElementById('contactAlert').style.display = 'block';
+  window.scrollTo({top: 300, behavior:'smooth'});
+}
+</script>
+</body>
+</html>

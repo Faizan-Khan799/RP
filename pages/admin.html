@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin Dashboard – Research Nexus</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    body { overflow-x: hidden; }
+    .mobile-menu-btn { display:none; }
+    @media (max-width: 992px) {
+      .dashboard-sidebar { width:100%; min-height:auto; position:relative; }
+      .dash-main { margin-left:0; }
+      .mobile-menu-btn { display:block; }
+    }
+    .chart-bar { background:#e8f0fb; border-radius:4px; overflow:hidden; height:20px; }
+    .chart-fill { height:100%; border-radius:4px; background:linear-gradient(90deg,#2563a8,#1a3a5c); transition:width 1s ease; }
+    .notification-dot { width:8px;height:8px;background:#c0392b;border-radius:50%;display:inline-block;margin-left:4px; }
+    .dash-table th { font-size:0.78rem; font-family:'Segoe UI',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; }
+    .dash-table td { font-family:'Segoe UI',sans-serif; font-size:0.83rem; vertical-align:middle; }
+    .mini-chart { height:60px; display:flex; align-items:flex-end; gap:3px; }
+    .mini-bar { flex:1; border-radius:2px 2px 0 0; background:#e8f0fb; transition:background 0.2s; }
+    .mini-bar:hover { background:#2563a8; }
+  </style>
+</head>
+<body>
+
+<div style="display:flex;">
+
+  <!-- SIDEBAR -->
+  <div class="dashboard-sidebar">
+    <div class="dash-brand">
+      <div class="brand-logo" style="width:34px;height:34px;font-size:1rem;">RN</div>
+      <div>
+        <div style="color:white;font-family:'Georgia',serif;font-size:0.95rem;font-weight:700;">Research Nexus</div>
+        <div style="color:#d4a017;font-size:0.65rem;font-family:'Segoe UI',sans-serif;letter-spacing:1.5px;text-transform:uppercase;">Admin Panel</div>
+      </div>
+    </div>
+
+    <div class="dash-nav">
+      <div class="nav-group-title">Main</div>
+      <a href="#" class="active" onclick="showSection('dashboard',this)">📊 Dashboard</a>
+      <a href="#" onclick="showSection('manuscripts',this)">📄 Manuscripts <span class="notification-dot"></span></a>
+      <a href="#" onclick="showSection('reviews',this)">🔍 Peer Reviews</a>
+      <a href="#" onclick="showSection('authors',this)">👥 Authors</a>
+      <a href="#" onclick="showSection('issues',this)">📚 Issues & Volumes</a>
+
+      <div class="nav-group-title">Content</div>
+      <a href="#" onclick="showSection('events',this)">📅 Events</a>
+      <a href="#" onclick="showSection('updates',this)">📢 Announcements</a>
+      <a href="#" onclick="showSection('converter',this)">🔄 Style Converter</a>
+
+      <div class="nav-group-title">Settings</div>
+      <a href="#" onclick="showSection('settings',this)">⚙️ Settings</a>
+      <a href="login.html" style="color:rgba(255,0,0,0.7);">🚪 Logout</a>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div>
+        <h6 style="margin:0;font-family:'Segoe UI',sans-serif;font-size:0.95rem;font-weight:700;" id="pageTitle">Dashboard Overview</h6>
+        <div style="font-family:'Segoe UI',sans-serif;font-size:0.75rem;color:#6c7a8a;" id="pageDate">Wednesday, June 25, 2025</div>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <div style="position:relative;cursor:pointer;">
+          🔔
+          <span style="position:absolute;top:-4px;right:-4px;background:#c0392b;color:white;border-radius:50%;width:16px;height:16px;font-size:0.6rem;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',sans-serif;font-weight:700;">5</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <div style="width:32px;height:32px;background:#1a3a5c;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.8rem;">A</div>
+          <div style="font-family:'Segoe UI',sans-serif;font-size:0.82rem;font-weight:600;color:#1a3a5c;">Admin</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-content">
+
+      <!-- ========== DASHBOARD SECTION ========== -->
+      <div id="sec-dashboard">
+
+        <!-- Stats Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3 col-6">
+            <div class="stat-card">
+              <div class="stat-card-icon blue">📄</div>
+              <div>
+                <div class="stat-card-num">47</div>
+                <div class="stat-card-label">Pending Submissions</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="stat-card red">
+              <div class="stat-card-icon red">🔍</div>
+              <div>
+                <div class="stat-card-num">23</div>
+                <div class="stat-card-label">Under Review</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="stat-card gold">
+              <div class="stat-card-icon gold">✅</div>
+              <div>
+                <div class="stat-card-num">12</div>
+                <div class="stat-card-label">Accepted (This Month)</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="stat-card green">
+              <div class="stat-card-icon green">👁</div>
+              <div>
+                <div class="stat-card-num">128K</div>
+                <div class="stat-card-label">Total Paper Views</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <!-- Monthly Submissions Chart -->
+          <div class="col-lg-8">
+            <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <h6 style="font-family:'Segoe UI',sans-serif;font-weight:700;color:#1a3a5c;margin:0;">Monthly Submissions (2024)</h6>
+                <span style="font-family:'Segoe UI',sans-serif;font-size:0.75rem;color:#6c7a8a;">Total: 284 submissions</span>
+              </div>
+              <div style="display:flex;gap:6px;align-items:flex-end;height:120px;">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:#2563a8;border-radius:3px 3px 0 0;height:50px;"></div>
+                  <div style="font-size:0.65rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">Jan</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:#2563a8;border-radius:3px 3px 0 0;height:38px;"></div>
+                  <div style="font-size:0.65rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">Feb</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:#2563a8;border-radius:3px 3px 0 0;height:65px;"></div>
+                  <div style="font-size:0.65rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">Mar</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:#2563a8;border-radius:3px 3px 0 0;height:45px;"></div>
+                  <div style="font-size:0.65rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">Apr</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:#2563a8;border-radius:3px 3px 0 0;height:80px;"></div>
+                  <div style="font-size:0.65rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">May</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:#2563a8;border-radius:3px 3px 0 0;height:55px;"></div>
+                  <div style="font-size:0.65rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">Jun</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:#2563a8;border-radius:3px 3px 0 0;height:42px;"></div>
+                  <div style="font-size:0.65rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">Jul</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:#c0392b;border-radius:3px 3px 0 0;height:95px;"></div>
+                  <div style="font-size:0.65rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">Aug</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:#2563a8;border-radius:3px 3px 0 0;height:70px;"></div>
+                  <div style="font-size:0.65rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">Sep</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:#2563a8;border-radius:3px 3px 0 0;height:88px;"></div>
+                  <div style="font-size:0.65rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">Oct</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:#d4a017;border-radius:3px 3px 0 0;height:110px;"></div>
+                  <div style="font-size:0.65rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">Nov</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:#27ae60;border-radius:3px 3px 0 0;height:75px;"></div>
+                  <div style="font-size:0.65rem;color:#6c7a8a;font-family:'Segoe UI',sans-serif;">Dec</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pie-like breakdown -->
+          <div class="col-lg-4">
+            <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:20px;height:100%;">
+              <h6 style="font-family:'Segoe UI',sans-serif;font-weight:700;color:#1a3a5c;margin-bottom:16px;">Submission by Domain</h6>
+              <div class="d-flex flex-column gap-3">
+                <div>
+                  <div class="d-flex justify-content-between mb-1">
+                    <span style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Computer Science</span>
+                    <span style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;font-weight:700;">34%</span>
+                  </div>
+                  <div class="chart-bar"><div class="chart-fill" style="width:34%;"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between mb-1">
+                    <span style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Medical Sciences</span>
+                    <span style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;font-weight:700;">28%</span>
+                  </div>
+                  <div class="chart-bar"><div class="chart-fill" style="width:28%;background:linear-gradient(90deg,#c0392b,#922b21);"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between mb-1">
+                    <span style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Engineering</span>
+                    <span style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;font-weight:700;">22%</span>
+                  </div>
+                  <div class="chart-bar"><div class="chart-fill" style="width:22%;background:linear-gradient(90deg,#d4a017,#b8860b);"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between mb-1">
+                    <span style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Other</span>
+                    <span style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;font-weight:700;">16%</span>
+                  </div>
+                  <div class="chart-bar"><div class="chart-fill" style="width:16%;background:linear-gradient(90deg,#27ae60,#1e8449);"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Submissions Table -->
+        <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:20px;">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 style="font-family:'Segoe UI',sans-serif;font-weight:700;color:#1a3a5c;margin:0;">Recent Submissions</h6>
+            <button class="btn-read" onclick="showSection('manuscripts',null)">View All</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover dash-table">
+              <thead><tr>
+                <th>Manuscript ID</th>
+                <th>Title (Short)</th>
+                <th>Author</th>
+                <th>Domain</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <td><code style="font-size:0.75rem;">RN-2025-03847</code></td>
+                  <td>Deep Learning Anomaly Detection in IoT...</td>
+                  <td>Dr. Ahmed Raza</td>
+                  <td><span class="paper-category">CS</span></td>
+                  <td>Dec 20, 2024</td>
+                  <td><span class="badge badge-status-pending px-2 py-1">Pending</span></td>
+                  <td><button class="btn-read py-1 px-2" style="font-size:0.75rem;" onclick="reviewPaper('RN-2025-03847')">Review</button></td>
+                </tr>
+                <tr>
+                  <td><code style="font-size:0.75rem;">RN-2025-03846</code></td>
+                  <td>mRNA Vaccine Efficacy Against Variants...</td>
+                  <td>Dr. Fatima Malik</td>
+                  <td><span class="paper-category" style="background:#fdecea;color:#c0392b;">Medical</span></td>
+                  <td>Dec 18, 2024</td>
+                  <td><span class="badge badge-status-approved px-2 py-1">Approved</span></td>
+                  <td><button class="btn-read py-1 px-2" style="font-size:0.75rem;">View</button></td>
+                </tr>
+                <tr>
+                  <td><code style="font-size:0.75rem;">RN-2025-03845</code></td>
+                  <td>Carbon Sequestration Urban Forests...</td>
+                  <td>Dr. Zainab Hussain</td>
+                  <td><span class="paper-category" style="background:#eafaf1;color:#27ae60;">Env.</span></td>
+                  <td>Dec 15, 2024</td>
+                  <td><span class="badge badge-status-approved px-2 py-1">Approved</span></td>
+                  <td><button class="btn-read py-1 px-2" style="font-size:0.75rem;">View</button></td>
+                </tr>
+                <tr>
+                  <td><code style="font-size:0.75rem;">RN-2025-03844</code></td>
+                  <td>Quantum Computing Cryptography...</td>
+                  <td>Prof. Tariq Mehmood</td>
+                  <td><span class="paper-category">CS</span></td>
+                  <td>Dec 12, 2024</td>
+                  <td><span class="badge badge-status-rejected px-2 py-1">Rejected</span></td>
+                  <td><button class="btn-read py-1 px-2" style="font-size:0.75rem;">View</button></td>
+                </tr>
+                <tr>
+                  <td><code style="font-size:0.75rem;">RN-2025-03843</code></td>
+                  <td>Blockchain Supply Chain Pakistan...</td>
+                  <td>Dr. Imran Siddiqui</td>
+                  <td><span class="paper-category" style="background:#fdf6e3;color:#d4a017;">Business</span></td>
+                  <td>Dec 10, 2024</td>
+                  <td><span class="badge badge-status-pending px-2 py-1">Under Review</span></td>
+                  <td><button class="btn-read py-1 px-2" style="font-size:0.75rem;">Review</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== MANUSCRIPTS SECTION ========== -->
+      <div id="sec-manuscripts" style="display:none;">
+        <h5 style="color:#1a3a5c;margin-bottom:20px;">📄 All Manuscripts</h5>
+        <!-- Search & Filter -->
+        <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:16px 20px;margin-bottom:16px;">
+          <div class="row g-2">
+            <div class="col-md-4"><input type="text" class="form-control" placeholder="Search by title, author, ID..."></div>
+            <div class="col-md-2"><select class="form-control"><option>All Status</option><option>Pending</option><option>Under Review</option><option>Approved</option><option>Rejected</option></select></div>
+            <div class="col-md-2"><select class="form-control"><option>All Domains</option><option>CS</option><option>Medical</option><option>Engineering</option></select></div>
+            <div class="col-md-2"><input type="date" class="form-control"></div>
+            <div class="col-md-2"><button class="btn-primary-custom w-100" style="padding:9px;">Search</button></div>
+          </div>
+        </div>
+        <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:20px;">
+          <div class="table-responsive">
+            <table class="table table-hover dash-table">
+              <thead><tr><th>ID</th><th>Title</th><th>Authors</th><th>Domain</th><th>Style</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="manuscriptTableBody">
+                <tr>
+                  <td><code>RN-2025-03847</code></td>
+                  <td>Deep Learning Anomaly Detection in IoT Networks</td>
+                  <td>Ahmed Raza et al.</td>
+                  <td>CS</td>
+                  <td><span class="paper-category">IEEE</span></td>
+                  <td>Dec 20</td>
+                  <td><span class="badge badge-status-pending px-2">Pending</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-success" onclick="updateStatus(this,'Approved')">✅</button>
+                    <button class="btn btn-sm btn-danger" onclick="updateStatus(this,'Rejected')">❌</button>
+                    <button class="btn btn-sm btn-outline-primary">👁</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>RN-2025-03846</code></td>
+                  <td>mRNA Vaccine Efficacy Against SARS-CoV-2 Variants</td>
+                  <td>Fatima Malik et al.</td>
+                  <td>Medical</td>
+                  <td><span class="paper-category" style="background:#fdecea;color:#c0392b;">Vancouver</span></td>
+                  <td>Dec 18</td>
+                  <td><span class="badge badge-status-approved px-2">Approved</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-secondary">📧 Notify</button>
+                    <button class="btn btn-sm btn-outline-primary">👁</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>RN-2025-03845</code></td>
+                  <td>Carbon Sequestration in South Asian Urban Forests</td>
+                  <td>Zainab Hussain et al.</td>
+                  <td>Env.</td>
+                  <td><span class="paper-category" style="background:#eafaf1;color:#27ae60;">APA</span></td>
+                  <td>Dec 15</td>
+                  <td><span class="badge badge-status-approved px-2">Approved</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-secondary">📧 Notify</button>
+                    <button class="btn btn-sm btn-outline-primary">👁</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== CONVERTER SECTION ========== -->
+      <div id="sec-converter" style="display:none;">
+        <h5 style="color:#1a3a5c;margin-bottom:20px;">🔄 Document Style Converter</h5>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:24px;">
+              <h6 style="color:#1a3a5c;margin-bottom:16px;">Upload Document for Conversion</h6>
+              <div class="upload-zone" onclick="document.getElementById('adminFileInput').click()" id="adminDrop">
+                <div class="upload-icon">📤</div>
+                <p style="font-family:'Segoe UI',sans-serif;margin:0;">Click karein ya file drag karein (.docx, .pdf)</p>
+                <input type="file" id="adminFileInput" style="display:none;" accept=".docx,.doc,.pdf" onchange="adminAnalyze(this)">
+              </div>
+              <div class="mt-4">
+                <label class="form-label">Target Style</label>
+                <div class="row g-2 mb-3">
+                  <div class="col-6 col-md-4"><label style="cursor:pointer;"><input type="radio" name="adminStyle" value="IEEE" checked> <span style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;"> IEEE</span></label></div>
+                  <div class="col-6 col-md-4"><label style="cursor:pointer;"><input type="radio" name="adminStyle" value="APA"> <span style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;"> APA 7th</span></label></div>
+                  <div class="col-6 col-md-4"><label style="cursor:pointer;"><input type="radio" name="adminStyle" value="Vancouver"> <span style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;"> Vancouver</span></label></div>
+                  <div class="col-6 col-md-4"><label style="cursor:pointer;"><input type="radio" name="adminStyle" value="Chicago"> <span style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;"> Chicago</span></label></div>
+                  <div class="col-6 col-md-4"><label style="cursor:pointer;"><input type="radio" name="adminStyle" value="Nature"> <span style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;"> Nature</span></label></div>
+                  <div class="col-6 col-md-4"><label style="cursor:pointer;"><input type="radio" name="adminStyle" value="RN"> <span style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;"> RN Style</span></label></div>
+                </div>
+                <button class="btn-primary-custom" onclick="runAdminConvert()">Convert Document</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:24px;">
+              <h6 style="color:#1a3a5c;margin-bottom:16px;">Conversion Result</h6>
+              <div id="adminConvertResult">
+                <div style="text-align:center;padding:30px;color:#6c7a8a;font-family:'Segoe UI',sans-serif;font-size:0.85rem;">
+                  Pehle document upload karein...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== EVENTS SECTION ========== -->
+      <div id="sec-events" style="display:none;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h5 style="color:#1a3a5c;margin:0;">📅 Events Management</h5>
+          <button class="btn-accent-custom" data-bs-toggle="modal" data-bs-target="#addEventModal">+ Add Event</button>
+        </div>
+        <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:20px;">
+          <table class="table dash-table">
+            <thead><tr><th>Event Name</th><th>Type</th><th>Date</th><th>Location</th><th>Registrations</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>International Research Conference 2025</td>
+                <td><span class="event-type-badge">Conference</span></td>
+                <td>Mar 15–17, 2025</td>
+                <td>Islamabad</td>
+                <td>127 / 500</td>
+                <td><span class="badge badge-status-approved">Active</span></td>
+                <td><button class="btn-read py-1 px-2" style="font-size:0.75rem;">Edit</button></td>
+              </tr>
+              <tr>
+                <td>Research Methodology Workshop</td>
+                <td><span class="event-type-badge">Workshop</span></td>
+                <td>Feb 8, 2025</td>
+                <td>Online</td>
+                <td>84 / 200</td>
+                <td><span class="badge badge-status-approved">Active</span></td>
+                <td><button class="btn-read py-1 px-2" style="font-size:0.75rem;">Edit</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ========== UPDATES SECTION ========== -->
+      <div id="sec-updates" style="display:none;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h5 style="color:#1a3a5c;margin:0;">📢 Announcements</h5>
+          <button class="btn-accent-custom" onclick="showAddUpdate()">+ New Announcement</button>
+        </div>
+        <div id="updateForm" style="display:none;background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:24px;margin-bottom:16px;">
+          <h6 style="color:#1a3a5c;margin-bottom:16px;">New Announcement</h6>
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label">Title</label><input type="text" class="form-control" id="updateTitle" placeholder="Announcement ka title"></div>
+            <div class="col-md-4"><label class="form-label">Category</label><select class="form-control"><option>Journal Update</option><option>New Issue</option><option>Call for Papers</option><option>Award</option></select></div>
+            <div class="col-md-4"><label class="form-label">Priority</label><select class="form-control"><option>Normal</option><option>High</option><option>Urgent</option></select></div>
+            <div class="col-12"><label class="form-label">Message</label><textarea class="form-control" rows="3" id="updateMsg"></textarea></div>
+            <div class="col-12"><button class="btn-primary-custom" onclick="publishUpdate()">Publish</button><button class="btn-read ms-2" onclick="document.getElementById('updateForm').style.display='none'">Cancel</button></div>
+          </div>
+        </div>
+        <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:20px;" id="updatesList">
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+            <div><strong style="font-size:0.88rem;">Impact Factor 2024 Released — IF: 4.87</strong><div style="font-family:'Segoe UI',sans-serif;font-size:0.75rem;color:#6c7a8a;">Dec 10, 2024 · Journal Update</div></div>
+            <div class="d-flex gap-2"><button class="btn-read py-1 px-2" style="font-size:0.75rem;">Edit</button><button class="btn btn-sm btn-outline-danger py-0">Delete</button></div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+            <div><strong style="font-size:0.88rem;">Vol. 12 Issue 3 Published — 24 Articles</strong><div style="font-family:'Segoe UI',sans-serif;font-size:0.75rem;color:#6c7a8a;">Nov 28, 2024 · New Issue</div></div>
+            <div class="d-flex gap-2"><button class="btn-read py-1 px-2" style="font-size:0.75rem;">Edit</button><button class="btn btn-sm btn-outline-danger py-0">Delete</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SETTINGS SECTION ========== -->
+      <div id="sec-settings" style="display:none;">
+        <h5 style="color:#1a3a5c;margin-bottom:20px;">⚙️ Journal Settings</h5>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:24px;">
+              <h6 style="color:#1a3a5c;margin-bottom:16px;">General Information</h6>
+              <div class="d-flex flex-column gap-3">
+                <div><label class="form-label">Journal Name</label><input type="text" class="form-control" value="Research Nexus International Journal"></div>
+                <div><label class="form-label">ISSN</label><input type="text" class="form-control" value="2789-4321"></div>
+                <div><label class="form-label">Impact Factor</label><input type="text" class="form-control" value="4.87"></div>
+                <div><label class="form-label">Editor Email</label><input type="email" class="form-control" value="editor@researchnexus.pk"></div>
+                <button class="btn-primary-custom">Save Changes</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:24px;">
+              <h6 style="color:#1a3a5c;margin-bottom:16px;">Submission Settings</h6>
+              <div class="d-flex flex-column gap-3">
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked><label class="form-check-label" style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;">New Submissions Accepting</label></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked><label class="form-check-label" style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;">Auto-Style Detection Enabled</label></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox"><label class="form-check-label" style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;">Double-Blind Review Mode</label></div>
+                <div><label class="form-label">Max File Size (MB)</label><input type="number" class="form-control" value="50"></div>
+                <button class="btn-primary-custom">Save Settings</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fallback sections -->
+      <div id="sec-reviews" style="display:none;"><div class="alert alert-info">🔍 Peer Reviews section — coming soon.</div></div>
+      <div id="sec-authors" style="display:none;"><div class="alert alert-info">👥 Authors management — coming soon.</div></div>
+      <div id="sec-issues" style="display:none;"><div class="alert alert-info">📚 Issues & Volumes — coming soon.</div></div>
+
+    </div><!-- /dash-content -->
+  </div><!-- /dash-main -->
+</div>
+
+<!-- Add Event Modal -->
+<div class="modal fade" id="addEventModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background:#1a3a5c;color:white;">
+        <h5 class="modal-title" style="font-family:'Segoe UI',sans-serif;">New Event</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex flex-column gap-3">
+          <div><label class="form-label">Event Name *</label><input type="text" class="form-control" placeholder="Event ka naam"></div>
+          <div><label class="form-label">Event Type</label><select class="form-control"><option>Conference</option><option>Workshop</option><option>Webinar</option><option>Deadline</option></select></div>
+          <div class="row g-2">
+            <div class="col-6"><label class="form-label">Start Date</label><input type="date" class="form-control"></div>
+            <div class="col-6"><label class="form-label">End Date</label><input type="date" class="form-control"></div>
+          </div>
+          <div><label class="form-label">Location</label><input type="text" class="form-control" placeholder="Venue ya Online"></div>
+          <div><label class="form-label">Description</label><textarea class="form-control" rows="3"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-accent-custom" data-bs-dismiss="modal" onclick="alert('Event add ho gaya!')">Add Event</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const sections = ['dashboard','manuscripts','reviews','authors','issues','events','updates','converter','settings'];
+
+function showSection(name, clickedLink) {
+  sections.forEach(s => {
+    const el = document.getElementById('sec-' + s);
+    if (el) el.style.display = s === name ? '' : 'none';
+  });
+  const titles = {
+    dashboard: 'Dashboard Overview', manuscripts: 'Manuscripts', reviews: 'Peer Reviews',
+    authors: 'Authors', issues: 'Issues & Volumes', events: 'Events Management',
+    updates: 'Announcements', converter: 'Style Converter', settings: 'Settings'
+  };
+  document.getElementById('pageTitle').textContent = titles[name] || name;
+  // Update active link
+  document.querySelectorAll('.dash-nav a').forEach(a => a.classList.remove('active'));
+  if (clickedLink) clickedLink.classList.add('active');
+}
+
+function updateStatus(btn, status) {
+  const row = btn.closest('tr');
+  const badge = row.querySelector('.badge');
+  badge.className = 'badge px-2 py-1 badge-status-' + (status === 'Approved' ? 'approved' : 'rejected');
+  badge.textContent = status;
+  btn.closest('td').innerHTML = '<button class="btn btn-sm btn-outline-secondary">📧 Notify</button>';
+}
+
+function reviewPaper(id) {
+  alert('Paper ' + id + ' review panel opening...\n(Full implementation mein separate modal ya page hoga)');
+}
+
+function adminAnalyze(input) {
+  if (!input.files[0]) return;
+  const file = input.files[0];
+  const ext = file.name.split('.').pop().toLowerCase();
+  const styles = { pdf: 'IEEE', docx: 'APA', doc: 'Vancouver' };
+  const detected = styles[ext] || 'APA';
+  document.getElementById('adminConvertResult').innerHTML = `
+    <div style="background:#e8f0fb;border-radius:6px;padding:12px;margin-bottom:12px;">
+      <div style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;font-weight:700;color:#2563a8;">Detected Style</div>
+      <div style="font-size:1rem;font-weight:700;color:#1a3a5c;margin-top:4px;">${detected}</div>
+      <div style="font-family:'Segoe UI',sans-serif;font-size:0.75rem;color:#6c7a8a;">File: ${file.name}</div>
+    </div>
+    <p style="font-family:'Segoe UI',sans-serif;font-size:0.82rem;color:#6c7a8a;">Style select karein aur Convert button dabayein.</p>`;
+}
+
+function runAdminConvert() {
+  const style = document.querySelector('input[name="adminStyle"]:checked').value;
+  document.getElementById('adminConvertResult').innerHTML = `
+    <div style="background:#eafaf1;border:1.5px solid #27ae60;border-radius:8px;padding:16px;">
+      <div style="font-size:1.5rem;margin-bottom:8px;">✅</div>
+      <div style="font-family:'Segoe UI',sans-serif;font-weight:700;color:#1a3a5c;margin-bottom:4px;">Conversion Complete!</div>
+      <div style="font-family:'Segoe UI',sans-serif;font-size:0.82rem;color:#6c7a8a;margin-bottom:12px;">Document successfully ${style} format mein convert ho gaya.</div>
+      <button class="btn-primary-custom" style="font-size:0.82rem;padding:7px 16px;" onclick="alert('Download starting...')">📥 Download Converted File</button>
+    </div>`;
+}
+
+function showAddUpdate() {
+  document.getElementById('updateForm').style.display = '';
+}
+
+function publishUpdate() {
+  const title = document.getElementById('updateTitle').value;
+  if (!title) { alert('Title likhein.'); return; }
+  const list = document.getElementById('updatesList');
+  const date = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+  const div = document.createElement('div');
+  div.className = 'd-flex justify-content-between align-items-center py-2 border-bottom';
+  div.innerHTML = `<div><strong style="font-size:0.88rem;">${title}</strong><div style="font-family:'Segoe UI',sans-serif;font-size:0.75rem;color:#6c7a8a;">${date} · Published</div></div><div class="d-flex gap-2"><button class="btn-read py-1 px-2" style="font-size:0.75rem;">Edit</button><button class="btn btn-sm btn-outline-danger py-0">Delete</button></div>`;
+  list.prepend(div);
+  document.getElementById('updateForm').style.display = 'none';
+  document.getElementById('updateTitle').value = '';
+  document.getElementById('updateMsg').value = '';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Login – Research Nexus</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<div class="auth-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <div class="auth-card">
+          <div class="auth-logo">
+            <div class="brand-logo" style="width:56px;height:56px;font-size:1.5rem;">RN</div>
+            <div style="color:#1a3a5c;font-family:'Georgia',serif;font-size:1.3rem;font-weight:700;margin-top:8px;">Research Nexus</div>
+            <div style="font-family:'Segoe UI',sans-serif;font-size:0.72rem;color:#6c7a8a;letter-spacing:2px;text-transform:uppercase;">Author / Reviewer Portal</div>
+          </div>
+
+          <!-- Tab Toggle -->
+          <ul class="nav nav-pills nav-justified mb-4" id="authTab">
+            <li class="nav-item">
+              <button class="nav-link active" id="loginTab" onclick="showTab('login')" style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;font-weight:600;">Login</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" id="registerTab" onclick="showTab('register')" style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;font-weight:600;">Register</button>
+            </li>
+          </ul>
+
+          <!-- LOGIN FORM -->
+          <div id="loginForm">
+            <div id="loginAlert" class="alert alert-danger" style="display:none;font-family:'Segoe UI',sans-serif;font-size:0.82rem;"></div>
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="loginEmail" placeholder="author@university.edu.pk">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <div class="position-relative">
+                <input type="password" class="form-control" id="loginPass" placeholder="••••••••">
+                <button onclick="togglePass('loginPass')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:#6c7a8a;cursor:pointer;font-size:0.85rem;">👁</button>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rememberMe">
+                <label class="form-check-label" for="rememberMe" style="font-family:'Segoe UI',sans-serif;font-size:0.8rem;">Remember me</label>
+              </div>
+              <a href="#" style="font-family:'Segoe UI',sans-serif;font-size:0.8rem;color:#2563a8;text-decoration:none;">Forgot Password?</a>
+            </div>
+            <button class="btn-primary-custom w-100 text-center" onclick="doLogin()" style="padding:12px;">Login to Portal</button>
+
+            <div class="text-center mt-3" style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;color:#6c7a8a;">
+              Demo: <strong>admin@rn.pk</strong> / <strong>admin123</strong> (Admin)<br>
+              <strong>author@rn.pk</strong> / <strong>pass123</strong> (Author)
+            </div>
+          </div>
+
+          <!-- REGISTER FORM -->
+          <div id="registerForm" style="display:none;">
+            <div class="row g-3">
+              <div class="col-6">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-control" placeholder="Ahmed">
+              </div>
+              <div class="col-6">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-control" placeholder="Raza">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" placeholder="your@university.edu.pk">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Institution</label>
+                <input type="text" class="form-control" placeholder="NUST / COMSATS / Other">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Role</label>
+                <select class="form-control">
+                  <option>Author</option>
+                  <option>Reviewer</option>
+                  <option>Author & Reviewer</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" placeholder="Minimum 8 characters">
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="terms">
+                  <label class="form-check-label" for="terms" style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;">
+                    Main <a href="#">Terms of Service</a> aur <a href="#">Ethics Policy</a> se mutafiq hoon
+                  </label>
+                </div>
+              </div>
+              <div class="col-12">
+                <button class="btn-accent-custom w-100 text-center" onclick="doRegister()">Create Account</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <a href="../index.html" style="font-family:'Segoe UI',sans-serif;font-size:0.8rem;color:#6c7a8a;text-decoration:none;">← Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function showTab(tab) {
+  document.getElementById('loginForm').style.display = tab === 'login' ? '' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? '' : 'none';
+  document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+  document.getElementById('registerTab').classList.toggle('active', tab === 'register');
+}
+
+function togglePass(id) {
+  const el = document.getElementById(id);
+  el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value;
+  const pass = document.getElementById('loginPass').value;
+  const alert = document.getElementById('loginAlert');
+  if (!email || !pass) { alert.textContent = 'Email aur password dono zaroori hain.'; alert.style.display = 'block'; return; }
+  if (email === 'admin@rn.pk' && pass === 'admin123') {
+    window.location.href = 'admin.html';
+  } else if (email === 'author@rn.pk' && pass === 'pass123') {
+    alert.className = 'alert alert-success';
+    alert.textContent = '✅ Login successful! Author dashboard loading...';
+    alert.style.display = 'block';
+  } else {
+    alert.className = 'alert alert-danger';
+    alert.textContent = '❌ Email ya password galat hai.';
+    alert.style.display = 'block';
+  }
+}
+
+function doRegister() {
+  alert('✅ Account create request bhej di gayi! Email mein verification link check karein.');
+}
+</script>
+</body>
+</html>

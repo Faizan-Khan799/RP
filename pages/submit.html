@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Submit Paper – Research Nexus</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .step-indicator { display:flex; align-items:center; margin-bottom:32px; }
+    .step { display:flex; flex-direction:column; align-items:center; flex:1; position:relative; }
+    .step:not(:last-child)::after { content:''; position:absolute; top:16px; left:60%; right:-40%; height:2px; background:#dde3ea; z-index:0; }
+    .step.done:not(:last-child)::after, .step.active:not(:last-child)::after { background:#2563a8; }
+    .step-num { width:32px; height:32px; border-radius:50%; background:#dde3ea; color:#6c7a8a; display:flex; align-items:center; justify-content:center; font-family:'Segoe UI',sans-serif; font-size:0.82rem; font-weight:700; z-index:1; position:relative; }
+    .step.active .step-num { background:#2563a8; color:white; }
+    .step.done .step-num { background:#27ae60; color:white; }
+    .step-label { font-family:'Segoe UI',sans-serif; font-size:0.72rem; color:#6c7a8a; margin-top:6px; text-align:center; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; }
+    .step.active .step-label { color:#2563a8; }
+    .step.done .step-label { color:#27ae60; }
+    .converter-result { background:#f0f5ff; border:1.5px solid #2563a8; border-radius:8px; padding:20px; }
+    .progress-bar-animated { transition: width 0.5s ease; }
+  </style>
+</head>
+<body>
+<div id="site-navbar"></div>
+
+<div class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb breadcrumb-custom mb-3">
+      <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+      <li class="breadcrumb-item active">Submit Manuscript</li>
+    </ol></nav>
+    <h1>Submit Your Manuscript</h1>
+    <p>MS Word, PDF ya koi bhi document upload karein — hum research style detect kar ke format karenge</p>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+
+      <!-- Step Indicator -->
+      <div class="step-indicator" id="stepIndicator">
+        <div class="step active" id="step1Ind">
+          <div class="step-num">1</div>
+          <div class="step-label">Upload</div>
+        </div>
+        <div class="step" id="step2Ind">
+          <div class="step-num">2</div>
+          <div class="step-label">Analyze</div>
+        </div>
+        <div class="step" id="step3Ind">
+          <div class="step-num">3</div>
+          <div class="step-label">Select Style</div>
+        </div>
+        <div class="step" id="step4Ind">
+          <div class="step-num">4</div>
+          <div class="step-label">Details</div>
+        </div>
+        <div class="step" id="step5Ind">
+          <div class="step-num">5</div>
+          <div class="step-label">Submit</div>
+        </div>
+      </div>
+
+      <!-- STEP 1: Upload -->
+      <div id="stepContent1">
+        <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:32px;">
+          <h4 style="color:#1a3a5c;margin-bottom:6px;">📤 Upload Your Document</h4>
+          <p style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;color:#6c7a8a;margin-bottom:24px;">MS Word (.docx, .doc), PDF, ya LaTeX (.tex) files upload kar sakte hain. Max size: 50MB.</p>
+
+          <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">📄</div>
+            <h5 style="color:#1a3a5c;font-size:1rem;">Yahan file drag karein ya click karein</h5>
+            <p style="font-family:'Segoe UI',sans-serif;font-size:0.82rem;color:#6c7a8a;margin:6px 0;">Supported: .docx, .doc, .pdf, .tex</p>
+            <div class="mt-2" style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;color:#2563a8;">Maximum file size: 50 MB</div>
+            <input type="file" id="fileInput" style="display:none;" accept=".docx,.doc,.pdf,.tex" onchange="handleFileSelect(this)">
+          </div>
+
+          <div id="filePreview" style="display:none;margin-top:20px;">
+            <div style="background:#e8f0fb;border-radius:8px;padding:16px;display:flex;align-items:center;gap:14px;">
+              <div style="font-size:2rem;" id="fileIcon">📄</div>
+              <div style="flex:1;">
+                <div style="font-weight:700;color:#1a3a5c;font-family:'Segoe UI',sans-serif;font-size:0.9rem;" id="fileName">document.docx</div>
+                <div style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;color:#6c7a8a;" id="fileSize">2.4 MB</div>
+              </div>
+              <button onclick="clearFile()" style="background:#fdecea;border:none;color:#c0392b;border-radius:4px;padding:6px 12px;font-family:'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;">✕ Remove</button>
+            </div>
+          </div>
+
+          <div class="mt-4 d-flex gap-2">
+            <button class="btn-primary-custom" id="analyzeBtn" onclick="startAnalysis()" style="display:none;">Analyze Document →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Analysis Progress -->
+      <div id="stepContent2" style="display:none;">
+        <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:32px;text-align:center;">
+          <div style="font-size:3rem;margin-bottom:16px;">🔍</div>
+          <h4 style="color:#1a3a5c;margin-bottom:8px;">Document Analyze Ho Raha Hai...</h4>
+          <p style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;color:#6c7a8a;margin-bottom:24px;">Research style aur content structure detect kar rahe hain</p>
+          <div class="progress mb-3" style="height:8px;border-radius:4px;">
+            <div class="progress-bar progress-bar-animated bg-primary" id="analysisProg" style="width:0%;transition:width 0.3s;"></div>
+          </div>
+          <div id="analysisStatus" style="font-family:'Segoe UI',sans-serif;font-size:0.82rem;color:#6c7a8a;">Initializing...</div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Style Selection -->
+      <div id="stepContent3" style="display:none;">
+        <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:32px;">
+
+          <!-- Detection Result Banner -->
+          <div style="background:linear-gradient(135deg,#e8f0fb,#f0f5ff);border:1.5px solid #2563a8;border-radius:8px;padding:16px;margin-bottom:24px;">
+            <div style="font-family:'Segoe UI',sans-serif;font-size:0.8rem;font-weight:700;color:#2563a8;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">🤖 AI Detection Result</div>
+            <div id="detectionResult" style="font-size:0.9rem;color:#1a3a5c;font-family:'Segoe UI',sans-serif;"></div>
+          </div>
+
+          <h4 style="color:#1a3a5c;margin-bottom:6px;">📐 Research Style Chunein</h4>
+          <p style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;color:#6c7a8a;margin-bottom:20px;">Neeche se koi bhi style select karein jis mein aapka paper convert ho jayega:</p>
+
+          <div class="row g-3" id="styleGrid">
+            <div class="col-md-4 col-6">
+              <div class="style-option-card" onclick="selectStyle(this,'IEEE')" data-style="IEEE">
+                <div class="style-icon">📡</div>
+                <h6>IEEE Format</h6>
+                <p>Engineering & Computer Science ke liye. Double column, numbered citations.</p>
+              </div>
+            </div>
+            <div class="col-md-4 col-6">
+              <div class="style-option-card" onclick="selectStyle(this,'APA')" data-style="APA">
+                <div class="style-icon">🧠</div>
+                <h6>APA 7th Edition</h6>
+                <p>Psychology, Social Sciences, Education ke liye. Author-date citations.</p>
+              </div>
+            </div>
+            <div class="col-md-4 col-6">
+              <div class="style-option-card" onclick="selectStyle(this,'Chicago')" data-style="Chicago">
+                <div class="style-icon">📚</div>
+                <h6>Chicago Style</h6>
+                <p>Humanities, History ke liye. Footnotes ya author-date format.</p>
+              </div>
+            </div>
+            <div class="col-md-4 col-6">
+              <div class="style-option-card" onclick="selectStyle(this,'Vancouver')" data-style="Vancouver">
+                <div class="style-icon">🏥</div>
+                <h6>Vancouver</h6>
+                <p>Medical & Biomedical sciences ke liye. Numbered references, IMRAD structure.</p>
+              </div>
+            </div>
+            <div class="col-md-4 col-6">
+              <div class="style-option-card" onclick="selectStyle(this,'Nature')" data-style="Nature">
+                <div class="style-icon">🌿</div>
+                <h6>Nature Style</h6>
+                <p>Life Sciences ke liye. Superscript numbers, Nature journal format.</p>
+              </div>
+            </div>
+            <div class="col-md-4 col-6">
+              <div class="style-option-card" onclick="selectStyle(this,'RN')" data-style="RN">
+                <div class="style-icon">🏛</div>
+                <h6>Research Nexus Style</h6>
+                <p>Hamare journal ka official format — automatically compliant hoga.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="styleSelected" style="display:none;margin-top:20px;">
+            <div style="background:#eafaf1;border:1.5px solid #27ae60;border-radius:8px;padding:14px;font-family:'Segoe UI',sans-serif;">
+              ✅ <strong id="selectedStyleName"></strong> selected. Aapka document is format mein convert hoga.
+            </div>
+            <div class="mt-3">
+              <button class="btn-primary-custom" onclick="goToStep(4)">Continue to Paper Details →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Paper Details -->
+      <div id="stepContent4" style="display:none;">
+        <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:32px;">
+          <h4 style="color:#1a3a5c;margin-bottom:20px;">📝 Paper Details</h4>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Paper Title *</label>
+              <input type="text" class="form-control" placeholder="Apne research paper ka poora title">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Research Domain *</label>
+              <select class="form-control">
+                <option>-- Domain Chunein --</option>
+                <option>Computer Science & AI</option>
+                <option>Medical Sciences</option>
+                <option>Engineering</option>
+                <option>Environmental Science</option>
+                <option>Social Sciences</option>
+                <option>Mathematics & Statistics</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Paper Type *</label>
+              <select class="form-control">
+                <option>Original Research Article</option>
+                <option>Review Article</option>
+                <option>Short Communication</option>
+                <option>Case Study</option>
+                <option>Technical Note</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Abstract *</label>
+              <textarea class="form-control" rows="4" placeholder="150-300 words mein abstract likhein..."></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Keywords (comma-separated)</label>
+              <input type="text" class="form-control" placeholder="machine learning, deep learning, neural network">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Lead Author Name *</label>
+              <input type="text" class="form-control" placeholder="Dr. Ahmed Raza">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Lead Author Institution *</label>
+              <input type="text" class="form-control" placeholder="NUST, Islamabad">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Co-Authors (if any)</label>
+              <input type="text" class="form-control" placeholder="Name (Institution); Name (Institution)">
+            </div>
+            <div class="col-12">
+              <button class="btn-primary-custom" onclick="goToStep(5)">Review & Submit →</button>
+              <button class="btn-read ms-2" onclick="goToStep(3)">← Back</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5: Confirm -->
+      <div id="stepContent5" style="display:none;">
+        <div style="background:white;border-radius:8px;box-shadow:0 2px 16px rgba(26,58,92,0.1);padding:32px;text-align:center;">
+          <div style="width:70px;height:70px;background:#eafaf1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:2rem;">✅</div>
+          <h4 style="color:#1a3a5c;margin-bottom:8px;">Paper Successfully Submitted!</h4>
+          <p style="font-family:'Segoe UI',sans-serif;color:#6c7a8a;margin-bottom:20px;">Aapka manuscript hamare system mein register ho gaya hai.</p>
+          <div style="background:#f4f6f9;border-radius:8px;padding:16px;display:inline-block;margin-bottom:20px;">
+            <div style="font-family:'Segoe UI',sans-serif;font-size:0.78rem;color:#6c7a8a;">Manuscript ID</div>
+            <div style="font-size:1.4rem;font-weight:700;color:#1a3a5c;font-family:'Georgia',serif;">RN-2025-03847</div>
+          </div>
+          <p style="font-family:'Segoe UI',sans-serif;font-size:0.85rem;color:#6c7a8a;">Email mein confirmation bhej di gayi hai. Peer review process 21 business days mein complete hogi.</p>
+          <div class="mt-3 d-flex gap-2 justify-content-center">
+            <a href="../index.html" class="btn-primary-custom">Back to Home</a>
+            <a href="login.html" class="btn-read">Track Status</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/shared.js"></script>
+<script>
+let currentStep = 1;
+let selectedFile = null;
+let detectedStyle = '';
+
+// Drag & Drop
+const dropZone = document.getElementById('dropZone');
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault(); dropZone.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) processFile(file);
+});
+
+function handleFileSelect(input) {
+  if (input.files[0]) processFile(input.files[0]);
+}
+
+function processFile(file) {
+  selectedFile = file;
+  const icons = { pdf: '📕', docx: '📘', doc: '📘', tex: '📗' };
+  const ext = file.name.split('.').pop().toLowerCase();
+  document.getElementById('fileIcon').textContent = icons[ext] || '📄';
+  document.getElementById('fileName').textContent = file.name;
+  document.getElementById('fileSize').textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+  document.getElementById('filePreview').style.display = '';
+  document.getElementById('analyzeBtn').style.display = '';
+}
+
+function clearFile() {
+  selectedFile = null;
+  document.getElementById('filePreview').style.display = 'none';
+  document.getElementById('analyzeBtn').style.display = 'none';
+  document.getElementById('fileInput').value = '';
+}
+
+function startAnalysis() {
+  goToStep(2);
+  const steps = [
+    [20, 'File validating...'],
+    [40, 'Document structure analyze ho rahi hai...'],
+    [60, 'Citation style detect kar rahe hain...'],
+    [80, 'Research domain identify kar rahe hain...'],
+    [100, 'Analysis complete!']
+  ];
+  let i = 0;
+  const interval = setInterval(() => {
+    if (i >= steps.length) { clearInterval(interval); setTimeout(() => showStyleStep(), 600); return; }
+    document.getElementById('analysisProg').style.width = steps[i][0] + '%';
+    document.getElementById('analysisStatus').textContent = steps[i][1];
+    i++;
+  }, 700);
+}
+
+function showStyleStep() {
+  // Simulate detection based on file type
+  const ext = selectedFile ? selectedFile.name.split('.').pop().toLowerCase() : 'docx';
+  const detections = {
+    pdf: { style: 'IEEE', domain: 'Engineering / Computer Science', confidence: '94%' },
+    docx: { style: 'APA', domain: 'Social Sciences / Psychology', confidence: '87%' },
+    doc: { style: 'Vancouver', domain: 'Medical Sciences', confidence: '91%' },
+    tex: { style: 'Nature', domain: 'Life Sciences / Physics', confidence: '96%' }
+  };
+  const det = detections[ext] || detections.docx;
+  detectedStyle = det.style;
+  document.getElementById('detectionResult').innerHTML =
+    `<strong>${det.style}</strong> format detect hua | Domain: <strong>${det.domain}</strong> | Confidence: <span style="color:#27ae60;font-weight:700;">${det.confidence}</span>`;
+  goToStep(3);
+  // Pre-select detected style
+  document.querySelectorAll('.style-option-card').forEach(c => {
+    if (c.dataset.style === det.style) { c.classList.add('selected'); showStyleSelected(det.style); }
+  });
+}
+
+function selectStyle(card, style) {
+  document.querySelectorAll('.style-option-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  showStyleSelected(style);
+}
+
+function showStyleSelected(style) {
+  detectedStyle = style;
+  document.getElementById('styleSelected').style.display = '';
+  document.getElementById('selectedStyleName').textContent = style;
+}
+
+function goToStep(n) {
+  for (let i = 1; i <= 5; i++) {
+    const content = document.getElementById('stepContent' + i);
+    const ind = document.getElementById('step' + i + 'Ind');
+    if (content) content.style.display = i === n ? '' : 'none';
+    if (ind) {
+      ind.classList.remove('active', 'done');
+      if (i < n) ind.classList.add('done');
+      else if (i === n) ind.classList.add('active');
+    }
+  }
+  currentStep = n;
+  if (n === 5) finalSubmit();
+}
+
+function finalSubmit() {
+  // Auto-confirm after 1 second
+  setTimeout(() => {
+    document.getElementById('stepContent5').style.display = '';
+  }, 100);
+}
+</script>
+</body>
+</html>
